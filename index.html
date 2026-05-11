@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinema Booking</title>
+
+  <link rel="stylesheet" href="CSS/style.css" />
+
+  <script type="module" src="JS/index.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <h1 class="app-title">Cinema Booking</h1>
+
+    <!-- indicador de la pantalla -->
+    <div class="screen">— screen —</div>
+
+    <!-- leyenda -->
+    <div class="legend">
+      <div class="legend__item">
+        <div class="legend__dot legend__dot--free"></div>
+        available
+      </div>
+      <div class="legend__item">
+        <div class="legend__dot legend__dot--selected"></div>
+        selected
+      </div>
+      <div class="legend__item">
+        <div class="legend__dot legend__dot--taken"></div>
+        taken
+      </div>
+    </div>
+    <!-- ASIENTOS -->
+    <div id="seat-grid"></div>
+
+    <div id="panel"></div>
+
+    <!-- Toast  -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+@use 'variables' as *;
+
+.panel {
+  background: $color-bg;
+  border: 0.5px solid $color-border;
+  border-radius: $panel-radius;
+  padding: $panel-padding;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    font-size: 13px;
+    font-weight: 500;
+    color: $color-text-secondary;
+  }
+
+  &__price {
+    font-size: 13px;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__selection {
+    min-height: 28px;
+    font-size: 13px;
+    color: $color-text-primary;
+    margin-bottom: 14px;
+  }
+
+  &__hint {
+    color: $color-text-hint;
+    font-style: italic;
+  }
+
+  // TIMER
+  &__timer-wrap {
+    height: 4px;
+    background: $color-surface;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    overflow: hidden;
+
+    &[hidden] { display: none; }
+  }
+
+  &__timer-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: $color-selected;
+    transition: width 1s linear, background $trans-speed ease;
+    width: 100%;
+
+    &--urgent { background: $color-urgent; }
+  }
+
+  &__timer-label {
+    font-size: 11px;
+    color: $color-text-hint;
+    margin-bottom: 14px;
+    min-height: 16px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  // EL LOG
+  &__log {
+    border-top: 0.5px solid $color-border;
+    padding-top: 10px;
+  }
+
+  &__log-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: $color-text-hint;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  &__loading,
+  &__error {
+    font-size: 13px;
+    color: $color-text-secondary;
+    padding: 12px 0;
+
+    &[hidden] { display: none; }
+  }
+
+  &__error { color: #a32d2d; }
+}
+
+.log {
+  &__entry {
+    font-size: 11px;
+    font-family: monospace;
+    color: $color-text-secondary;
+    line-height: 1.6;
+    border-left: 2px solid $color-border;
+    padding-left: 8px;
+    margin-bottom: 2px;
+
+    &--info { border-color: $color-selected; }
+    &--warn { border-color: $color-urgent; }
+    &--ok   { border-color: #3B6D11; }
+  }
+}
+
+.btn {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: 0.5px solid $color-border;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: $color-text-primary;
+  transition: background $trans-speed ease;
+
+  &:hover:not(:disabled) { background: $color-surface; }
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  &--primary {
+    background: $color-selected;
+    color: #fff;
+    border-color: $color-selected;
+
+    &:hover:not(:disabled) { background: $color-selected-dark; }
+  }
+}

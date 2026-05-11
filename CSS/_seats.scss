@@ -1,0 +1,71 @@
+@use 'variables' as *;
+
+:root {
+    --seat-size: #{$seat-size};    
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: $seat-gap;
+    
+    &__label {
+        width: 18px;
+        font-size: 11px;
+        text-align: center;
+        flex-shrink: 0;
+        font-family: monospace;
+    }
+}
+
+
+.seat {
+    width: $seat-size;
+    height: $seat-size;
+    border-radius: $seat-radius;    
+    border: 0.5px solid #b4b2a9;
+    background: #fff;
+    cursor: pointer;
+    transition: 
+        background $trans-speed ease, 
+        border-color $trans-speed ease, 
+        transform 0.1s ease;
+    
+    &:hover {
+        border-color: #185fa5;
+        background: #e6f1fb;
+        transform: scale(1.08);
+    }
+
+     &--selected {
+    background: $color-selected;
+    border-color: $color-selected;
+    transform: scale(1.05);
+ 
+        &:hover {
+        background: #0c447c;
+        border-color: #0c447c;
+        }
+  }
+
+    &--taken {
+    background: #f1efe8;
+    border-color: #d3d1c7;
+    opacity: 0.5;
+    cursor: not-allowed;
+ 
+        &:hover {
+        transform: none;
+        background: #f1efe8;
+        border-color: #d3d1c7;
+        }
+  }
+}
+
+#seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: $seat-gap;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}

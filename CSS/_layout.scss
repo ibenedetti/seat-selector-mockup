@@ -1,0 +1,82 @@
+@use 'variables' as *;
+
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  color: $color-text-primary;
+  background: #fafaf8;
+  padding: 2rem 1rem;
+}
+
+#app {
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.app-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+// BARRA INDICADORA DE LA PANTALLA
+.screen {
+  background: $color-surface;
+  border: 0.5px solid $color-border;
+  border-radius: 6px;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 11px;
+  color: $color-text-hint;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+// LA LEYENDA
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: $color-text-secondary;
+  }
+
+  &__dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 0.5px solid $color-border;
+
+    &--free     { background: $color-bg; }
+    &--selected { background: $color-selected; border-color: $color-selected; }
+    &--taken    { background: $color-taken; opacity: 0.5; }
+  }
+}
+
+// TOAST
+#toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: $color-text-primary;
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+
+  &.toast--visible { opacity: 1; }
+}
